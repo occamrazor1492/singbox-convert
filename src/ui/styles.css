@@ -1,0 +1,123 @@
+:root {
+  --bg: #f7f8f2;
+  --panel: #ffffff;
+  --ink: #1c2523;
+  --muted: #62736d;
+  --line: #d4ddd9;
+  --accent: #0d7a56;
+  --accent-strong: #0a5c42;
+  --danger: #a52727;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top right, #e8f2df 0%, var(--bg) 42%);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.hero h1 { margin: 0 0 8px; }
+.hero p { margin: 0 0 10px; color: var(--muted); }
+.version-pill {
+  display: inline-block;
+  background: #e6f4ef;
+  border: 1px solid #c1ddd2;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+textarea, input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-strong); }
+button:disabled { background: #8ca09a; cursor: not-allowed; }
+
+.summary { margin-bottom: 8px; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.failure-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--danger);
+}
+
+.config-output,
+.guide-output {
+  background: #0b1512;
+  color: #d4f8e8;
+  border-radius: 10px;
+  padding: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 768px) {
+  .app-shell { padding: 12px; }
+}

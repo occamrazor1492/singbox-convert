@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sing-box SOCKS5 配置生成器</title>
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>代理转 SOCKS5 配置生成器</h1>
+        <p>
+          批量粘贴远端节点链接，自动转换为 <code>sing-box</code> 可用的本地 SOCKS5 映射，
+          每次只生成一份汇总 <code>config.json</code>。
+        </p>
+        <div class="version-pill">目标 sing-box 版本：1.10.x（MVP 锁定）</div>
+      </header>
+
+      <section class="panel">
+        <h2>A. 节点输入区</h2>
+        <label for="node-input">节点链接（每行一个，支持混合协议）</label>
+        <textarea id="node-input" placeholder="vless://...\nvmess://...\ntrojan://..."></textarea>
+      </section>
+
+      <section class="panel settings-grid">
+        <h2>B. SOCKS5 输出设置区</h2>
+
+        <label for="listen-address">监听地址</label>
+        <input id="listen-address" value="127.0.0.1" />
+
+        <label for="start-port">起始端口（自动递增）</label>
+        <input id="start-port" type="number" min="1" max="65535" value="31310" />
+
+        <label for="socks-user">统一用户名</label>
+        <input id="socks-user" value="user" />
+
+        <label for="socks-pass">统一密码</label>
+        <input id="socks-pass" value="change_me_please" />
+
+        <label for="udp-enabled">启用 UDP</label>
+        <input id="udp-enabled" type="checkbox" checked />
+
+        <div class="hint">
+          启用 UDP 不代表上游所有协议和组合都稳定支持 UDP。
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="generate-btn">生成汇总配置</button>
+        <button id="download-config-btn" disabled>下载 config.json</button>
+        <button id="copy-config-btn" disabled>复制 config</button>
+        <button id="copy-guide-btn">复制部署说明</button>
+      </section>
+
+      <section class="panel">
+        <h2>C. 生成结果区</h2>
+        <div id="summary" class="summary"></div>
+
+        <h3>成功映射表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>节点备注</th>
+                <th>协议</th>
+                <th>远端地址</th>
+                <th>本地监听</th>
+                <th>SOCKS5 账号</th>
+                <th>UDP</th>
+              </tr>
+            </thead>
+            <tbody id="success-body"></tbody>
+          </table>
+        </div>
+
+        <h3>失败列表</h3>
+        <ul id="failure-list" class="failure-list"></ul>
+
+        <h3>config.json</h3>
+        <pre id="config-output" class="config-output"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>D. 使用说明区</h2>
+        <pre id="guide-output" class="guide-output"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/src/ui/main.js"></script>
+  </body>
+</html>
